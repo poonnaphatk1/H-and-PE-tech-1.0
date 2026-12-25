@@ -2380,6 +2380,11 @@
 
     function handleExerciseReward(grantXp = true, customReason = null) {
       if (exerciseMachine.isResting || exerciseMachine.missionComplete) return;
+      if (!grantXp) {
+        showRepPopup("ตัวอย่าง!", "indigo");
+        showToast("โหมดทดสอบไม่เพิ่มจำนวนครั้ง ไม่นับเซท และไม่เพิ่ม XP", "info");
+        return;
+      }
       exerciseMachine.reps += 1;
       exerciseMachine.setReps += 1;
       updateWorkoutCountersUI();
@@ -2906,25 +2911,21 @@
         showToast("บันทึกคำตอบสะท้อนคิดเรียบร้อยแล้ว!", "success");
       });
 
+      // Pure preview demo: NEVER increments reps, plank seconds, sets, mission status, class goal, or XP
       document.getElementById("btn-demo-exercise").addEventListener("click", () => {
         if (exerciseMachine.isResting || exerciseMachine.missionComplete) {
           showToast(exerciseMachine.isResting ? "กำลังพักระหว่างเซท กด 'ข้ามเวลาพัก' ได้เลย" : "ทำภารกิจครบ 3 เซทแล้ว", "info");
           return;
         }
-        const grant = false;
-        if (exerciseMachine.mode === "plank") {
-          exerciseMachine.plankHoldSeconds += 10;
-          exerciseMachine.plankRewardedChunks += 1;
-          document.getElementById("pose-primary-metric").textContent = "174°";
-          document.getElementById("pose-plank-seconds").textContent = exerciseMachine.plankHoldSeconds.toFixed(1);
-          document.getElementById("pose-state-label").textContent = "จำลองค้าง";
-          handleExerciseReward(grant, `Plank ครบ ${exerciseMachine.plankRewardedChunks * 10} วิ`);
-          if (exerciseMachine.plankHoldSeconds >= TARGET_PLANK_SEC_PER_SET) advanceAfterSet(grant);
-        } else {
-          document.getElementById("pose-primary-metric").textContent = exerciseMachine.mode === "squat" ? "94° → 172°" : "156°";
-          document.getElementById("pose-state-label").textContent = "จำลองสำเร็จ";
-          handleExerciseReward(grant);
-        }
+        const metricMap = { squat: "94° → 172°", plank: "174°", jacks: "156°" };
+        const cfg = EXERCISE_CONFIGS[exerciseMachine.mode];
+        document.getElementById("pose-primary-metric").textContent = metricMap[exerciseMachine.mode] || "--°";
+        document.getElementById("pose-state-label").textContent = "ตัวอย่างท่า";
+        showRepPopup(exerciseMachine.mode === "plank" ? "ตัวอย่าง" : "ตัวอย่าง!", "indigo");
+        playBeep(660, 100);
+        speakThai(`ตัวอย่างท่า ${cfg.name} ไม่นับรอบครับ`, true);
+        setCoachFeedback(`ตัวอย่างการทำงานของ AI ท่า ${cfg.name} — ไม่เพิ่มจำนวนครั้ง ไม่เลื่อนเซท และไม่เพิ่ม XP (เปิดกล้องเพื่อฝึกจริง)`, 2800);
+        showToast("แสดงตัวอย่างท่าทางเท่านั้น (ไม่เพิ่มจำนวนครั้ง ไม่นับเซท และไม่เพิ่ม XP)", "info");
       });
     }
 
