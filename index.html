@@ -119,13 +119,6 @@
     }
   </style>
 <style>#nutri-ai-status,#btn-analyze-food,p:has(>#nutri-scan-quota-text),div:has(>#nutri-preview-img),div:has(>div>#inp-gemini-key),div:has(>label>#chk-teacher-demo){display:none!important}</style>
-<style>
-@media (max-width:639px){
- nav>div{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px!important;padding-left:4px!important;padding-right:4px!important}
- nav .tab-btn{flex-direction:column;justify-content:flex-start;gap:2px!important;padding:8px 2px!important;white-space:normal!important;font-size:11px!important;line-height:1.35;text-align:center}
-}
-#nutri-preset-select{min-width:0}
-</style>
 </head>
 <body class="min-h-screen flex flex-col">
 
@@ -231,7 +224,7 @@
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 py-5 space-y-5">
 
     <!-- D2: Shared Class Goal Bar (Replaces Individual Rankings) -->
-    <div id="class-goal-card" class="glass-card rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3 bg-gradient-to-r from-sky-50 via-white to-emerald-50">
+    <div class="glass-card rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3 bg-gradient-to-r from-sky-50 via-white to-emerald-50">
       <div class="flex items-center gap-3">
         <div class="w-10 h-10 rounded-xl bg-sky-600 text-white flex items-center justify-center shrink-0">
           <i data-lucide="users" class="w-5 h-5"></i>
@@ -341,7 +334,7 @@
               <i data-lucide="user-check" class="w-5 h-5 text-blue-600"></i>
               ข้อมูลส่วนตัว &amp; การเจริญเติบโต
             </h2>
-            <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700">ตัวชี้วัด: <span id="fitness-indicator-badge">พ 21101</span></span>
+
           </div>
 
           <form id="profile-form" class="space-y-3">
@@ -1239,27 +1232,30 @@
             </div>
           </div>
 
-          <!-- D5: Curriculum Indicator & Class Goal Target -->
+          <!-- Class Goal Target (Removed Subject Code per request) -->
           <div class="rounded-xl bg-slate-50 border border-slate-200 p-3.5 space-y-2">
-            <label class="block text-xs font-extrabold text-slate-800" for="inp-indicator-code">รหัสตัวชี้วัดวิชา &amp; เป้าหมายร่วมห้อง</label>
+            <label class="block text-xs font-extrabold text-slate-800" for="inp-class-goal">เป้าหมายร่วมของห้อง (จำนวนรอบรวม)</label>
             <div class="flex gap-2">
-              <input id="inp-indicator-code" type="text" placeholder="เช่น พ 21101" class="flex-1 px-3 py-1.5 rounded-lg border border-slate-300 text-xs bg-white" />
-              <input id="inp-class-goal" type="number" min="10" max="10000" placeholder="เป้าห้อง" class="w-24 px-2 py-1.5 rounded-lg border border-slate-300 text-xs bg-white" />
-              <button id="btn-save-curriculum" type="button" class="px-3 py-1.5 rounded-lg bg-blue-600 text-white text-xs font-bold shrink-0">บันทึก</button>
+              <input id="inp-class-goal" type="number" min="10" max="10000" placeholder="เช่น 100" class="flex-1 px-3 py-1.5 rounded-lg border border-slate-300 text-xs bg-white" />
+              <button id="btn-save-curriculum" type="button" class="px-3 py-1.5 rounded-lg bg-[#1D68F7] hover:bg-[#1557D6] text-white text-xs font-bold shrink-0">บันทึก</button>
             </div>
           </div>
         </div>
 
-        <!-- D1: Google Sheets Apps Script Sync URL -->
+        <!-- D1: Google Sheets Apps Script Sync URL (Pre-configured) -->
         <div class="rounded-xl bg-slate-50 border border-slate-200 p-3.5 space-y-2">
-          <label class="block text-xs font-extrabold text-slate-800" for="inp-sheet-url">Google Sheets Webhook URL (Apps Script Web App)</label>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <label class="block text-xs font-extrabold text-slate-800" for="inp-sheet-url">Google Sheets Webhook URL (เชื่อมต่อเริ่มต้นไว้ให้แล้ว)</label>
+            <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700">พร้อมซิงก์</span>
+          </div>
           <div class="flex flex-col sm:flex-row gap-2">
-            <input id="inp-sheet-url" type="url" placeholder="https://script.google.com/macros/s/.../exec" class="flex-1 px-3 py-1.5 rounded-lg border border-slate-300 text-xs bg-white" />
+            <input id="inp-sheet-url" type="url" value="https://script.google.com/macros/s/AKfycbyQuqqfoFj9udxgwWR5DLzrQEuUXE6r21r-G6c_QJdT8s0yMH6DG7xERiy-1JkCCu-gJA/exec" placeholder="https://script.google.com/macros/s/.../exec" class="flex-1 px-3 py-1.5 rounded-lg border border-slate-300 text-xs bg-white" />
             <div class="flex gap-2">
               <button id="btn-save-sheet-url" type="button" class="px-3 py-1.5 rounded-lg bg-slate-800 text-white text-xs font-bold shrink-0">บันทึก URL</button>
-              <button id="btn-sync-sheet" type="button" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-bold shrink-0">ซิงก์ขึ้น Sheets</button>
+              <button id="btn-sync-sheet" type="button" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shrink-0">ซิงก์ขึ้น Sheets</button>
             </div>
           </div>
+          <p id="sheet-sync-status" class="text-xs text-slate-500">ยังไม่ได้ซิงก์ในรอบนี้ • ระบบจะซิงก์ข้อมูลผู้เรียนทั้งหมดในเครื่องขึ้นชีต (ใช้ Content-Type: text/plain เพื่อหลีกเลี่ยงปัญหา CORS)</p>
         </div>
 
         <!-- Change PIN & Demo Toggle -->
@@ -1323,7 +1319,7 @@
     // =========================================================================
     const GEMINI_MODEL = "gemini-2.5-flash";
     const PROXY_URL = ""; // A2: ใส่ URL ของ Cloudflare Worker หากต้องการเรียก Gemini ผ่าน Proxy
-    let SHEET_URL = "";   // D1: ตั้งค่าได้ในโหมดครู หรือกำหนดเริ่มต้นที่นี่
+    let SHEET_URL = "https://script.google.com/macros/s/AKfycbyQuqqfoFj9udxgwWR5DLzrQEuUXE6r21r-G6c_QJdT8s0yMH6DG7xERiy-1JkCCu-gJA/exec";   // D1: Apps Script Web App URL เริ่มต้น
 
     const STORAGE_KEY = "smart_health_pe_hub_v3";
     const DAILY_AI_XP_CAP = 150;        // A4: เพดาน XP จาก AI Coach ต่อวัน
@@ -1761,7 +1757,8 @@
       document.getElementById("header-streak").textContent = appState.rpg.streak || 0;
       document.getElementById("quest-streak-count").textContent = appState.rpg.streak || 0;
       document.getElementById("ai-daily-xp-text").textContent = `${appState.daily.aiCoachXpEarned}/${DAILY_AI_XP_CAP}`;
-      document.getElementById("fitness-indicator-badge").textContent = appState.teacher.indicatorCode || "พ 21101";
+      const indBadge = document.getElementById("fitness-indicator-badge");
+      if (indBadge) indBadge.textContent = appState.teacher.indicatorCode || "";
 
       // D2: Update shared class goal
       syncActiveStudentToClassRecords();
@@ -1786,8 +1783,6 @@
       const buttons = document.querySelectorAll(".tab-btn");
       const panels = document.querySelectorAll(".tab-panel");
       currentActiveTab = target;
-      document.getElementById("class-goal-card").classList.toggle("hidden", target !== "fitness");
-      document.getElementById("guide-banner").classList.toggle("hidden", target !== "fitness");
       if (target !== "posture" && isCameraActive) stopCameraCoach(true);
       buttons.forEach(b => {
         const isActive = b.getAttribute("data-tab") === target;
@@ -1983,15 +1978,15 @@
       },
       {
         id: "lose_weight",
-        title: "2. ดูแลน้ำหนักอย่างสุขภาพดี",
-        subtitle: "ขยับร่างกายและเลือกอาหารให้สมดุล",
+        title: "2. ลดน้ำหนัก",
+        subtitle: "เผาผลาญไขมันและคุมพลังงานต่อวัน",
         icon: "flame",
         iconWrap: "bg-rose-50 text-rose-600 border-rose-200",
         supportLabel: "ช่วยได้ดี",
         supportClass: "bg-emerald-100 text-emerald-800",
         desc: "แอปช่วยจับท่าคาร์ดิโอเผาผลาญพลังงาน (Jumping Jacks) ผสาน Squat เพื่อใช้กล้ามเนื้อมัดใหญ่ พร้อมบันทึกมื้ออาหารในแท็บโภชนาการและสะสมภารกิจรายวันให้ทำได้ต่อเนื่องอย่างปลอดภัย",
         exercises: ["jacks", "squat"],
-        tip: "เน้น Jumping Jacks + กินครบ 5 หมู่"
+        tip: "เน้น Jumping Jacks + บันทึกมื้ออาหารคุมแคลอรี"
       },
       {
         id: "build_muscle",
@@ -2060,9 +2055,9 @@
         habitTip: "ทานให้ครบ 3 มื้อหลัก + มื้อว่าง 1–2 มื้อ และนอนหลับให้พอ 7–9 ชม."
       },
       lose_weight: {
-        kcalDelta: 0,
-        proteinFactor: 1.0,
-        eatTip: "กินครบ 3 มื้อ ลดน้ำหวานและของทอด เพิ่มผักผลไม้ ไม่อดอาหาร หากกังวลเรื่องน้ำหนักให้ปรึกษาครูหรือครูพยาบาล",
+        kcalDelta: -300,
+        proteinFactor: 1.3,
+        eatTip: "คุมพลังงานลดลงพอดี ~300 kcal/วัน ลดน้ำหวาน–ของทอด เพิ่มโปรตีนและไฟเบอร์ให้อิ่มนาน (ไม่อดอาหาร)",
         trainTip: "เน้น Jumping Jacks เผาผลาญพลังงานคู่กับ Squat และเดินเพิ่มระหว่างวัน",
         habitTip: "ดื่มน้ำก่อนมื้ออาหาร และบันทึกมื้ออาหารในแท็บ 3 เพื่อดูพฤติกรรมจริง"
       },
@@ -2403,7 +2398,7 @@
         appState.daily = fresh.daily;
         bmiVisible = false;
         saveState();
-        resetExerciseMachine(true); startNewQuiz();
+        resetExerciseMachine(true);
         updateHeaderUI();
         renderProfileAndBMI();
         renderQuests();
@@ -3340,17 +3335,6 @@
     let lastPoseTimestampMs = 0;
     let landmarkerLoadPromise = null;
 
-    let wakeLock = null;
-    async function keepScreenOn() {
-      try {
-        const lock = await navigator.wakeLock?.request("screen");
-        if (!isCameraActive) return lock?.release();
-        wakeLock = lock;
-      } catch (e) {}
-    }
-    document.addEventListener("visibilitychange", () => {
-      if (!document.hidden && isCameraActive) keepScreenOn();
-    });
     function renderVideoLoop() {
       if (!isCameraActive) return;
       const video = document.getElementById("pose-video");
@@ -3441,7 +3425,6 @@
         });
         await video.play().catch(() => {});
         isCameraActive = true;
-        keepScreenOn();
         lastVideoTime = -1;
         document.getElementById("pose-idle-overlay").classList.add("hidden");
         startBtn.classList.add("hidden");
@@ -3490,8 +3473,6 @@
     function stopCameraCoach(autoStopped = false) {
       isCameraActive = false;
       cameraSessionId += 1;
-      wakeLock?.release().catch(() => {});
-      wakeLock = null;
       exerciseMachine.plankLastTickMs = null;
       if (exerciseMachine.isResting) { // ยกเลิกเสียงนับถอยหลัง และเลื่อนไปเซทถัดไปแบบเงียบ
         clearRestTimer();
@@ -4451,7 +4432,7 @@
             btn.appendChild(left);
             btn.addEventListener("click", () => {
               restoreStudentFromRecord(rec);
-              resetExerciseMachine(true); startNewQuiz();
+              resetExerciseMachine(true);
               updateHeaderUI(); renderProfileAndBMI(); renderQuests();
               switchModal.classList.add("hidden");
             });
@@ -4466,7 +4447,7 @@
         const f = getBlankStudentSession();
         appState.profile = f.profile; appState.rpg = f.rpg; appState.daily = f.daily;
         bmiVisible = false;
-        resetExerciseMachine(true); startNewQuiz();
+        resetExerciseMachine(true);
         updateHeaderUI(); renderProfileAndBMI(); renderQuests();
         switchModal.classList.add("hidden");
       });
@@ -4499,7 +4480,8 @@
         saveState();
         document.getElementById("teacher-model-name").textContent = GEMINI_MODEL;
         document.getElementById("inp-gemini-key").value = appState.teacher.geminiApiKey || "";
-        document.getElementById("inp-indicator-code").value = appState.teacher.indicatorCode || "พ 21101";
+        const inpInd = document.getElementById("inp-indicator-code");
+        if (inpInd) inpInd.value = appState.teacher.indicatorCode || "";
         document.getElementById("inp-class-goal").value = appState.teacher.classGoalTarget || 100;
         document.getElementById("inp-sheet-url").value = appState.teacher.sheetUrl || "";
         document.getElementById("chk-teacher-demo").checked = Boolean(appState.teacher.demoXpEnabled);
@@ -4579,10 +4561,9 @@
       });
 
       document.getElementById("btn-save-curriculum").addEventListener("click", () => {
-        appState.teacher.indicatorCode = document.getElementById("inp-indicator-code").value.trim() || "พ 21101";
         appState.teacher.classGoalTarget = Math.max(10, parseInt(document.getElementById("inp-class-goal").value, 10) || 100);
         saveState(); updateHeaderUI();
-        showToast("อัปเดตตัวชี้วัดและเป้าหมายร่วมห้องแล้ว", "success");
+        showToast("อัปเดตเป้าหมายร่วมของห้องแล้ว", "success");
       });
 
       document.getElementById("btn-save-sheet-url").addEventListener("click", () => {
@@ -4592,21 +4573,85 @@
         showToast("บันทึก Google Sheets URL แล้ว", "success");
       });
 
-      // D1: Sync to Google Sheets via Apps Script Web App
+      // D1: Sync to Google Sheets via Apps Script Web App (CORS-safe text/plain JSON)
       document.getElementById("btn-sync-sheet").addEventListener("click", async () => {
-        const url = (appState.teacher.sheetUrl || SHEET_URL || "").trim();
+        const syncBtn = document.getElementById("btn-sync-sheet");
+        const statusEl = document.getElementById("sheet-sync-status");
+        const inpUrl = document.getElementById("inp-sheet-url").value.trim();
+        const url = (inpUrl || appState.teacher.sheetUrl || SHEET_URL || "").trim();
         if (!url) return showToast("กรุณากรอกและบันทึก Google Sheets Webhook URL ก่อน", "warning");
+
+        // บันทึกผู้เรียนปัจจุบันเข้าสมุดพกก่อนซิงก์เสมอ
+        if ((appState.profile.name || "").trim()) {
+          syncActiveStudentToClassRecords();
+        }
+        appState.teacher.sheetUrl = url;
+        SHEET_URL = url;
         saveState();
+        refreshTeacherStats();
+
+        if (!appState.classRecords || appState.classRecords.length === 0) {
+          if (statusEl) {
+            statusEl.textContent = "ยังไม่มีข้อมูลผู้เรียนในเครื่องนี้ (0 คน) — กรุณากรอกชื่อและกดบันทึกที่แท็บ 1 ก่อนซิงก์";
+            statusEl.className = "text-xs font-semibold text-amber-700";
+          }
+          return showToast("ยังไม่มีข้อมูลผู้เรียนในเครื่องนี้ (0 คน) กรุณาบันทึกข้อมูลในแท็บ 1 ก่อนครับ", "warning");
+        }
+
+        const payload = JSON.stringify({
+          source: "Smart Health & PE Hub",
+          syncedAt: new Date().toISOString(),
+          classGoalTarget: appState.teacher.classGoalTarget || 100,
+          records: appState.classRecords
+        });
+
+        const timeLabel = new Date().toLocaleTimeString("th-TH", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+        syncBtn.disabled = true;
+        const oldText = syncBtn.textContent;
+        syncBtn.textContent = "กำลังซิงก์...";
+        if (statusEl) {
+          statusEl.textContent = `กำลังส่งข้อมูล ${appState.classRecords.length} คนไปยัง Google Sheets...`;
+          statusEl.className = "text-xs font-semibold text-[#1D68F7]";
+        }
+
         try {
-          await fetch(url, {
+          // ใช้ text/plain;charset=utf-8 เพื่อหลีกเลี่ยง CORS preflight ของ Google Apps Script
+          const res = await fetch(url, {
             method: "POST",
-            mode: "no-cors",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ indicatorCode: appState.teacher.indicatorCode, records: appState.classRecords })
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: payload,
+            redirect: "follow"
           });
-          showToast("ส่งคำขอแล้ว กรุณาเปิดชีตตรวจว่าข้อมูลเข้าจริง", "info");
-        } catch (e) {
-          showToast("ซิงก์ไม่สำเร็จ กรุณาตรวจสอบอินเทอร์เน็ตและ URL", "error");
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          if (statusEl) {
+            statusEl.textContent = `ซิงก์สำเร็จแล้ว (${appState.classRecords.length} คน) เวลา ${timeLabel} น. — ตรวจสอบข้อมูลในชีตได้เลย`;
+            statusEl.className = "text-xs font-bold text-emerald-700";
+          }
+          showToast(`ซิงก์ข้อมูล ${appState.classRecords.length} คนขึ้น Google Sheets สำเร็จ!`, "success");
+        } catch (err) {
+          // Fallback: กรณีเบราว์เซอร์บล็อกการอ่าน response หลัง redirect ของ Google Apps Script
+          try {
+            await fetch(url, {
+              method: "POST",
+              mode: "no-cors",
+              headers: { "Content-Type": "text/plain;charset=utf-8" },
+              body: payload
+            });
+            if (statusEl) {
+              statusEl.textContent = `ส่งคำขอซิงก์แล้ว (${appState.classRecords.length} คน) เวลา ${timeLabel} น. — หากไม่ขึ้นในชีต ให้ตรวจสอบสิทธิ์ Deploy ของ Apps Script เป็น "ทุกคน (Anyone)"`;
+              statusEl.className = "text-xs font-bold text-amber-700";
+            }
+            showToast(`ส่งข้อมูล ${appState.classRecords.length} คนแล้ว (กรุณาเช็กใน Google Sheets)`, "info");
+          } catch (e2) {
+            if (statusEl) {
+              statusEl.textContent = "ซิงก์ไม่สำเร็จ กรุณาตรวจสอบอินเทอร์เน็ตและลิงก์ Apps Script";
+              statusEl.className = "text-xs font-bold text-rose-700";
+            }
+            showToast("ซิงก์ไม่สำเร็จ กรุณาตรวจสอบอินเทอร์เน็ตและ URL", "error");
+          }
+        } finally {
+          syncBtn.disabled = false;
+          syncBtn.textContent = oldText;
         }
       });
 
@@ -4630,7 +4675,7 @@
         if (appState.classRecords.length === 0) return showToast("ยังไม่มีข้อมูลสำหรับส่งออก", "warning");
         const ind = appState.teacher.indicatorCode || "พ 21101";
         const headers = ["ตัวชี้วัด", "วันที่", "รหัส/ชื่อเล่น", "ชั้น", "เพศ", "อายุ(ปี)", "เศษเดือน", "BMI", "ผลคัดกรอง", "เลเวล", "XP", "สตรีค(วัน)", "AI Coach(รอบ)", "ภารกิจ", "ควิซ", "บันทึกอาหาร", "สะท้อนคิดล่าสุด"];
-        const rows = appState.classRecords.map(r => [ind, r.updatedAt, r.name, r.grade, r.sex === "female" ? "หญิง" : "ชาย", r.age, r.ageMonths || 0, r.bmi || "", r.bmiCategory, r.level, r.xp, r.streak || 0, r.totalSquatReps, r.totalQuestsDone, r.totalQuizzesDone, r.totalMealsLogged, r.lastReflection || ""].map(v => `"${String(v).replace(/^(?=[=+\-@\t\r])/, "'").replace(/"/g, '""')}"`).join(","));
+        const rows = appState.classRecords.map(r => [ind, r.updatedAt, r.name, r.grade, r.sex === "female" ? "หญิง" : "ชาย", r.age, r.ageMonths || 0, r.bmi || "", r.bmiCategory, r.level, r.xp, r.streak || 0, r.totalSquatReps, r.totalQuestsDone, r.totalQuizzesDone, r.totalMealsLogged, r.lastReflection || ""].map(v => `"${String(v).replace(/"/g, '""')}"`).join(","));
         const blob = new Blob(["\uFEFF" + headers.join(",") + "\n" + rows.join("\n") + "\n"], { type: "text/csv;charset=utf-8;" });
         const a = document.createElement("a");
         a.href = URL.createObjectURL(blob);
